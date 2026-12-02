@@ -1,0 +1,19 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: parcel-classifier
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: parcel-classifier}
+  minReplicas: 1
+  maxReplicas: 4
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120
+  metrics:
+    - type: External
+      external:
+        metric:
+          name: parcel_queue_depth
+          selector:
+            matchLabels: {queue: parcel-classifier}
+        target: {type: AverageValue, averageValue: "64"}

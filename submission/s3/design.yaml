@@ -1,0 +1,48 @@
+# Worked example by Codex. Production capacities and prices are planning assumptions.
+app:
+  name: LogiX-VN Parcel Classifier
+  one_line: Phân loại ảnh kiện hàng cho nhân viên trạm chia chọn.
+load:
+  peak_rps: 6000
+  peak_to_avg: 4
+  slo_p95_ms: 200
+  assumption_why: 100 trạm, 6 camera mỗi trạm, 10 ảnh/s mỗi camera trong đợt cao điểm.
+tiers:
+  - name: ingress
+    kind: Deployment
+    bound: cpu
+    load_share: 1
+    per_replica_rps: 1000
+    target_util: 0.7
+    replicas_peak: 9
+    replicas_min: 3
+    latency_s: 0.020
+    in_flight: 120
+    cold_start_s: 2
+    scale_signal: concurrency
+    gpu: {type: none, per_replica: 0, sharing: none}
+  - name: classifier
+    kind: Deployment
+    bound: gpu
+    load_share: 1
+    per_replica_rps: 5999.754010089618
+    target_util: 0.7
+    replicas_peak: 2
+    replicas_min: 1
+    latency_s: 0.035
+    in_flight: 210
+    cold_start_s: 0.11035649999939778
+    scale_signal: queue_depth
+    gpu: {type: RTX 2060, per_replica: 1, sharing: dedicated}
+evidence:
+  from_s1: {X_gpu_img_s: 5999.754010089618, T_cold_s: 0.11035649999939778}
+  from_s2: {queue_policy_p95_wait_s: 1, cpu_policy_p95_wait_s: 145}
+cost:
+  gpu_hour_usd: 0.5
+  gpu_hours_per_day_min: 24
+  gpu_hours_per_day_peak: 48
+  usd_per_1k_requests: 0.00010802469
+failure_modes:
+  - {what: JPEG lỗi từ camera, detect: lỗi decode theo camera, respond: cách ly frame và báo trạm}
+  - {what: Worker GPU hết VRAM, detect: CUDA OOM và số lần restart, respond: hạ batch và retry theo mã frame}
+  - {what: Frame quá hạn ở cuối ca, detect: tuổi frame lâu nhất trong queue, respond: chuyển kiện sang kiểm thủ công khi quá hạn}

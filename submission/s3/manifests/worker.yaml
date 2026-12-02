@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcel-classifier
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: parcel-classifier}
+  template:
+    metadata:
+      labels: {app: parcel-classifier}
+    spec:
+      nodeSelector:
+        gpu-class: rtx2060
+      containers:
+        - name: worker
+          image: registry.example.org/logix/parcel-classifier:v1
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: MAX_BATCH, value: "64"}
+            - {name: MAX_BATCH_WAIT_MS, value: "10"}
+          resources:
+            requests: {cpu: "1", memory: 1Gi, nvidia.com/gpu: 1}
+            limits: {memory: 3Gi, nvidia.com/gpu: 1}
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 2
