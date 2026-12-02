@@ -46,7 +46,7 @@ class ParcelImages(torch.utils.data.Dataset):
 
 
 def build_model() -> torch.nn.Module:
-    return torchvision.models.resnet18(num_classes=10)
+    return torchvision.models.resnet18(num_classes=10).to(memory_format=torch.channels_last)
 
 
 def make_optimizer(model):
