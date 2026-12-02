@@ -1,0 +1,130 @@
+{
+  "time": 1796185070.3291984,
+  "matrix": {
+    "n": 8,
+    "seconds": {
+      "w1/sequential": 1.712987200000498,
+      "w1/threads": 1.7192013000003499,
+      "w1/processes": 0.7688576000000467,
+      "w1/async": 1.7602709000002505,
+      "w2/sequential": 1.395572399998855,
+      "w2/threads": 0.264475299998594,
+      "w2/processes": 0.5214316999990842,
+      "w2/async": 1.395682400001533,
+      "w3/sequential": 6.499096899999131,
+      "w3/threads": 0.7863350999996328,
+      "w3/processes": 1.1141370999994251,
+      "w3/async": 0.8281721000003017
+    },
+    "time": 1796184501.753341,
+    "fingerprint": {
+      "python": "3.12.10",
+      "os": "Windows 11",
+      "machine": "AMD64",
+      "cpu_count": 12,
+      "node_hash": "9d81961de42e",
+      "time": 1796184501.782802,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce RTX 2060",
+        "driver": "616.92",
+        "memory": "6144 MiB",
+        "uuid_hash": "7eaea591ffb1"
+      },
+      "torch": "2.8.0+cu126",
+      "torch_cuda": "12.6",
+      "torch_hip": null,
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 2060",
+      "capability": [
+        7,
+        5
+      ],
+      "cudnn": 91002,
+      "mps_available": false
+    },
+    "predictions_sha": "9f7579699d8bc562",
+    "predictions_mtime": 1796184428.6970074
+  },
+  "scale_w1_processes": {
+    "w": "w1",
+    "mode": "processes",
+    "seconds": {
+      "1": 1.8051226000006864,
+      "2": 1.1017229999997653,
+      "4": 0.7904247000005853,
+      "8": 0.6432617999998911
+    },
+    "time": 1796185067.9345577,
+    "fingerprint": {
+      "python": "3.12.10",
+      "os": "Windows 11",
+      "machine": "AMD64",
+      "cpu_count": 12,
+      "node_hash": "9d81961de42e",
+      "time": 1796185067.9664643,
+      "nvidia_smi": {
+        "name": "NVIDIA GeForce RTX 2060",
+        "driver": "616.92",
+        "memory": "6144 MiB",
+        "uuid_hash": "7eaea591ffb1"
+      },
+      "torch": "2.8.0+cu126",
+      "torch_cuda": "12.6",
+      "torch_hip": null,
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 2060",
+      "capability": [
+        7,
+        5
+      ],
+      "cudnn": 91002,
+      "mps_available": false
+    }
+  },
+  "shard": {
+    "n": 4,
+    "total": 6000,
+    "processed_once": 6000,
+    "duplicates": 0,
+    "missing": 0,
+    "per_worker": {
+      "0": 1525,
+      "1": 1447,
+      "2": 1481,
+      "3": 1547
+    },
+    "per_worker_s": {
+      "0": 0.8763715000004595,
+      "1": 0.9111515999993571,
+      "2": 0.9403555999997479,
+      "3": 0.8958110999992641
+    },
+    "wall_s": 1.554007000000638,
+    "imbalance": 1.0313333333333334,
+    "time": 1796185062.2511463
+  },
+  "autoscale_cpu_sim": {
+    "seed": 1286,
+    "cold_s": 0.11035649999939778,
+    "p95_wait_s": 145,
+    "slo_violation_rate": 0.9346260387811635,
+    "worker_seconds": 228.0,
+    "late_task_seconds": 130883.0,
+    "cost": 26404.600000000002,
+    "scale_changes": 0,
+    "served": 1805,
+    "time": 1796185069.9653733
+  },
+  "autoscale_queue_sim": {
+    "seed": 1286,
+    "cold_s": 0.11035649999939778,
+    "p95_wait_s": 1,
+    "slo_violation_rate": 0.0,
+    "worker_seconds": 355.0,
+    "late_task_seconds": 0.0,
+    "cost": 355.0,
+    "scale_changes": 14,
+    "served": 1805,
+    "time": 1796185070.1501346
+  }
+}
