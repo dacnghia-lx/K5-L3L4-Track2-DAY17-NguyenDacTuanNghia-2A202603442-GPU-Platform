@@ -19,7 +19,6 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 import torchvision
-import torchvision.transforms as T
 from PIL import Image
 
 from lab.common import DATA
@@ -35,14 +34,22 @@ class ParcelImages(torch.utils.data.Dataset):
     def __init__(self, split: str):
         d = np.load(DATA / "cifar10k.npz")
         self.x, self.y = d[f"x_{split}"], d[f"y_{split}"]
-        self.tf = T.Compose([T.ToTensor(), T.Normalize(MEAN, STD)])
 
     def __len__(self):
         return len(self.y)
 
     def __getitem__(self, i):
         img = Image.fromarray(self.x[i]).resize((IMAGE_SIZE, IMAGE_SIZE), Image.BILINEAR)
-        return self.tf(img), int(self.y[i])
+        return np.asarray(img), int(self.y[i])
+
+
+def prepare_batch(samples):
+    images, labels = zip(*samples)
+    pixels = np.stack(images).astype(np.float32)
+    pixels /= 255.0
+    pixels -= np.asarray(MEAN, dtype=np.float32)
+    pixels /= np.asarray(STD, dtype=np.float32)
+    return torch.from_numpy(pixels).permute(0, 3, 1, 2), torch.tensor(labels)
 
 
 def build_model() -> torch.nn.Module:
@@ -55,12 +62,12 @@ def make_optimizer(model):
 
 def train_loader():
     return torch.utils.data.DataLoader(ParcelImages("train"), batch_size=BATCH_SIZE,
-                                       shuffle=True, num_workers=NUM_WORKERS)
+                                       shuffle=True, num_workers=NUM_WORKERS, collate_fn=prepare_batch)
 
 
 def infer_loader():
     return torch.utils.data.DataLoader(ParcelImages("test"), batch_size=INFER_BATCH,
-                                       shuffle=False, num_workers=NUM_WORKERS)
+                                       shuffle=False, num_workers=NUM_WORKERS, collate_fn=prepare_batch)
 
 
 def train_one_epoch(model, opt, loader, device) -> list[float]:
