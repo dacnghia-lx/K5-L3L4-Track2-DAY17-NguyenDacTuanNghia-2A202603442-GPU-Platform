@@ -1,0 +1,45 @@
+{
+  "n": 8,
+  "seconds": {
+    "w1/sequential": 1.8218120000001363,
+    "w1/threads": 1.710385700000188,
+    "w1/processes": null,
+    "w1/async": 1.7642049999994924,
+    "w2/sequential": 1.3962726000008843,
+    "w2/threads": 0.2723724999996193,
+    "w2/processes": null,
+    "w2/async": 1.3988154999988183,
+    "w3/sequential": 6.520429000000149,
+    "w3/threads": 0.8304812999995193,
+    "w3/processes": null,
+    "w3/async": null
+  },
+  "time": 1796184457.5842252,
+  "fingerprint": {
+    "python": "3.12.10",
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu_count": 12,
+    "node_hash": "9d81961de42e",
+    "time": 1796184457.6686115,
+    "nvidia_smi": {
+      "name": "NVIDIA GeForce RTX 2060",
+      "driver": "616.92",
+      "memory": "6144 MiB",
+      "uuid_hash": "7eaea591ffb1"
+    },
+    "torch": "2.8.0+cu126",
+    "torch_cuda": "12.6",
+    "torch_hip": null,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 2060",
+    "capability": [
+      7,
+      5
+    ],
+    "cudnn": 91002,
+    "mps_available": false
+  },
+  "predictions_sha": "9f7579699d8bc562",
+  "predictions_mtime": 1796184428.6970074
+}
