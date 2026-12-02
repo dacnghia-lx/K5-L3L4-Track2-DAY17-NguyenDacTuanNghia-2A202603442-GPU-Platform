@@ -1,0 +1,11 @@
+{
+  "source": "bench_fused_sgd.json",
+  "gpu": "NVIDIA GeForce RTX 2060",
+  "valid": true,
+  "X_gpu_img_s": 5999.754010089618,
+  "batch": 64,
+  "p50_ms": 2.9951000005894457,
+  "p95_ms": 4.44859000026554,
+  "T_cold_s": 0.11035649999939778,
+  "time": 1796185060.0479088
+}
